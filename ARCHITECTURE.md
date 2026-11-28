@@ -276,7 +276,7 @@ The app is designed for near-instant interaction even with very large traces (10
 
 **Prerequisites**: Visual Studio 2022 (.NET desktop + C++ desktop workloads), .NET 8.0 SDK.
 
-Output: `src\ProfileExplorerUI\bin\[Debug|Release]\net8.0-windows\ProfileExplorer.exe`
+Output: `src\ProfileExplorerUI\bin\[Debug|Release]\net10.0-windows\ProfileExplorer.exe`
 
 ---
 

@@ -56,7 +56,7 @@ The debug or release build mode is used for the main project; external dependenc
 The build script will update the git submodules, build the main project and external dependencies, and then copy the built dependencies and other resources to the output directory.  
 
 The output directory with *ProfileExplorer.exe* will be found at:  
- ```src\ProfileExplorerUI\bin\[Debug|Release]\net8.0-windows```.  
+ ```src\ProfileExplorerUI\bin\[Debug|Release]\net10.0-windows```.
 
 After the initial build, open the solution file ```src\ProfileExplorer.sln``` and use the *ProfileExplorerUI* project as the build and startup target.
 
