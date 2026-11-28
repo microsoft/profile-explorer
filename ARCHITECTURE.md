@@ -164,7 +164,7 @@ Registered in `~/.copilot/mcp-config.json` as `profile-explorer`:
 ```json
 {
   "type": "stdio",
-  "command": "D:\\repos\\profile-explorer\\src\\ProfileExplorer.McpServer\\bin\\Release\\net8.0\\ProfileExplorer.McpServer.exe",
+  "command": "D:\\repos\\profile-explorer\\src\\ProfileExplorer.McpServer\\bin\\Release\\net10.0\\ProfileExplorer.McpServer.exe",
   "env": {
     "_NT_SYMBOL_PATH": "cache*c:\\programdata\\dbg\\sym;SRV*c:\\programdata\\dbg\\sym*https://symweb.azurefd.net"
   }
