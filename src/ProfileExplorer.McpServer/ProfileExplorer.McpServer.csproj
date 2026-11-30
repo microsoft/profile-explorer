@@ -28,16 +28,18 @@
   <ItemGroup>
     <NativeDependency Include="..\external\capstone\build\Release\capstone.dll" Condition="'$(RuntimeIdentifier)' != 'win-arm64' and Exists('..\external\capstone\build\Release\capstone.dll')" />
     <NativeDependency Include="..\external\capstone\build_arm64\Release\capstone.dll" Condition="'$(RuntimeIdentifier)' == 'win-arm64' and Exists('..\external\capstone\build_arm64\Release\capstone.dll')" />
-    <NativeDependency Include="..\external\msdia140.dll" Condition="Exists('..\external\msdia140.dll')" />
+    <NativeDependency Include="..\external\msdia140.dll" Condition="'$(RuntimeIdentifier)' != 'win-arm64' and Exists('..\external\msdia140.dll')" />
+    <NativeDependency Include="..\external\arm64\msdia140.dll" Condition="'$(RuntimeIdentifier)' == 'win-arm64' and Exists('..\external\arm64\msdia140.dll')" />
     <NativeDependency Include="..\external\tree-sitter\build\*.dll" Condition="'$(RuntimeIdentifier)' != 'win-arm64'" />
     <NativeDependency Include="..\external\tree-sitter\build_arm64\*.dll" Condition="'$(RuntimeIdentifier)' == 'win-arm64'" />
   </ItemGroup>
 
-  <Target Name="CopyNativeDependencies" AfterTargets="Build" Inputs="@(NativeDependency)" Outputs="@(NativeDependency -> '$(OutputPath)%(Filename)%(Extension)')">
+  <!-- Let Copy compare size and timestamps; target-level checks can retain a DLL from another architecture. -->
+  <Target Name="CopyNativeDependencies" AfterTargets="Build">
     <Copy SourceFiles="@(NativeDependency)" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
   </Target>
 
-  <Target Name="CopyNativeDependenciesOnPublish" AfterTargets="Publish" Inputs="@(NativeDependency)" Outputs="@(NativeDependency -> '$(PublishDir)%(Filename)%(Extension)')">
+  <Target Name="CopyNativeDependenciesOnPublish" AfterTargets="Publish">
     <Copy SourceFiles="@(NativeDependency)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
   </Target>
 
