@@ -2,7 +2,7 @@
 setlocal
 
 set _BUILD_TARGET="src\ProfileExplorerUI\ProfileExplorerUI.csproj"
-set _FRAMEWORK_PATH=net8.0-windows
+set _FRAMEWORK_PATH=net10.0-windows
 set _PROFILER_PATH="src\ManagedProfiler"
 set _EXTERNALS_PATH="src\external"
 set _EXTERNALS_PATH_ARM64="..\..\src\external\arm64"

@@ -396,9 +396,9 @@ public class ManagedProfilerPipeValidationTests {
     }
 
     string dotnetExe = Path.Combine(dotnetRoot, "dotnet.exe");
-    string net8SharedDir = Path.Combine(dotnetRoot, "shared", "Microsoft.NETCore.App");
-    if (!File.Exists(dotnetExe) || !Directory.Exists(net8SharedDir) ||
-        !Directory.EnumerateDirectories(net8SharedDir, "8.0.*").Any()) {
+    string sharedRuntimeDirectory = Path.Combine(dotnetRoot, "shared", "Microsoft.NETCore.App");
+    if (!File.Exists(dotnetExe) || !Directory.Exists(sharedRuntimeDirectory) ||
+        !Directory.EnumerateDirectories(sharedRuntimeDirectory, "10.0.*").Any()) {
       return null;
     }
 
@@ -411,13 +411,13 @@ public class ManagedProfilerPipeValidationTests {
     string nativeProgramFiles = Path.Combine(directory_, "ProgramFilesNative");
     string x86Host = Path.Combine(processProgramFiles, "dotnet", "dotnet.exe");
     string x86Runtime = Path.Combine(processProgramFiles, "dotnet", "shared",
-                                     "Microsoft.NETCore.App", "8.0.1");
+                                     "Microsoft.NETCore.App", "10.0.1");
     string nativeX64Host = Path.Combine(nativeProgramFiles, "dotnet", "dotnet.exe");
     string nativeX64Runtime = Path.Combine(nativeProgramFiles, "dotnet", "shared",
-                                           "Microsoft.NETCore.App", "8.0.2");
+                                           "Microsoft.NETCore.App", "10.0.2");
     string arm64X64Host = Path.Combine(nativeProgramFiles, "dotnet", "x64", "dotnet.exe");
     string arm64X64Runtime = Path.Combine(nativeProgramFiles, "dotnet", "x64", "shared",
-                                          "Microsoft.NETCore.App", "8.0.3");
+                                          "Microsoft.NETCore.App", "10.0.3");
     Directory.CreateDirectory(x86Runtime);
     Directory.CreateDirectory(nativeX64Runtime);
     Directory.CreateDirectory(arm64X64Runtime);
@@ -447,6 +447,11 @@ public class ManagedProfilerPipeValidationTests {
     Directory.Delete(arm64X64Runtime, recursive: true);
     Assert.IsNull(FindDotNetHostPath(nativeProgramFiles, true, Architecture.Arm64),
                   "Missing matching runtime should make the attached test inconclusive.");
+
+    Directory.CreateDirectory(Path.Combine(nativeProgramFiles, "dotnet", "x64", "shared",
+                                           "Microsoft.NETCore.App", "8.0.3"));
+    Assert.IsNull(FindDotNetHostPath(nativeProgramFiles, true, Architecture.Arm64),
+                  ".NET 8 alone must not satisfy the .NET 10 runtime requirement.");
   }
 
   [TestMethod]

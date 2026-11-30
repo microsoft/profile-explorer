@@ -72,7 +72,7 @@ if ($diaError) {
     Write-Host "    regsvr32 `"<ProfileExplorer_Install_Path>\msdia140.dll`"" -ForegroundColor White
     Write-Host ""
     Write-Host "  Or for dev builds:" -ForegroundColor Yellow
-    Write-Host "    regsvr32 `"C:\src\profile-explorer\src\ProfileExplorerUI\bin\Release\net8.0-windows\msdia140.dll`"" -ForegroundColor White
+    Write-Host "    regsvr32 `"C:\src\profile-explorer\src\ProfileExplorerUI\bin\Release\net10.0-windows\msdia140.dll`"" -ForegroundColor White
     Write-Host ""
     Write-Host ("!" * 80) -ForegroundColor Red
     Write-Host ""

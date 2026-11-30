@@ -164,7 +164,7 @@ Registered in `~/.copilot/mcp-config.json` as `profile-explorer`:
 ```json
 {
   "type": "stdio",
-  "command": "D:\\repos\\profile-explorer\\src\\ProfileExplorer.McpServer\\bin\\Release\\net8.0\\ProfileExplorer.McpServer.exe",
+  "command": "D:\\repos\\profile-explorer\\src\\ProfileExplorer.McpServer\\bin\\Release\\net10.0\\ProfileExplorer.McpServer.exe",
   "env": {
     "_NT_SYMBOL_PATH": "cache*c:\\programdata\\dbg\\sym;SRV*c:\\programdata\\dbg\\sym*https://symweb.azurefd.net"
   }
@@ -276,7 +276,7 @@ The app is designed for near-instant interaction even with very large traces (10
 
 **Prerequisites**: Visual Studio 2022 (.NET desktop + C++ desktop workloads), .NET 8.0 SDK.
 
-Output: `src\ProfileExplorerUI\bin\[Debug|Release]\net8.0-windows\ProfileExplorer.exe`
+Output: `src\ProfileExplorerUI\bin\[Debug|Release]\net10.0-windows\ProfileExplorer.exe`
 
 ---
 

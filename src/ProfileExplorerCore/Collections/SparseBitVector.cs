@@ -415,7 +415,7 @@ public class SparseBitvector : IEquatable<SparseBitvector> {
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private Span<Vector<ulong>> AsVector() {
-      return MemoryMarshal.Cast<ulong, Vector<ulong>>(data_);
+      return MemoryMarshal.Cast<ulong, Vector<ulong>>(data_.AsSpan());
     }
   }
 }

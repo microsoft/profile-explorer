@@ -41,11 +41,11 @@ Most views have a *question mark* icon in the upper-right corner that opens the 
 ### 🛠️ Building
 
 To build the application and its external dependencies, ensure the following build tools are installed on a Windows 11 machine:  
-- recent Visual Studio 2022 with the following workflows:
+- recent Visual Studio 2022 with the following workloads and components for the native build scripts:
 	- *.NET desktop development*
 	- *Desktop development with C++*
 	- *C++ ARM64/ARM64EC build tools (Latest)* - for native ARM64 builds
-- [.NET 8.0 SDK ](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) (should be installed by Visual Studio 2022 already)
+- [.NET 10.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) (10.0.404 or a later 10.0.4xx patch, as specified in `global.json`).
 
 From a an *admin* command-line window, run:  
 - ```build.cmd [debug|release]``` for an x64 build.  
@@ -56,9 +56,9 @@ The debug or release build mode is used for the main project; external dependenc
 The build script will update the git submodules, build the main project and external dependencies, and then copy the built dependencies and other resources to the output directory.  
 
 The output directory with *ProfileExplorer.exe* will be found at:  
- ```src\ProfileExplorerUI\bin\[Debug|Release]\net8.0-windows```.  
+ ```src\ProfileExplorerUI\bin\[Debug|Release]\net10.0-windows```.
 
-After the initial build, open the solution file ```src\ProfileExplorer.sln``` and use the *ProfileExplorerUI* project as the build and startup target.
+After the initial build, open the solution file ```src\ProfileExplorer.sln``` in Visual Studio 2026 or later and use the *ProfileExplorerUI* project as the build and startup target.
 
 ### 📦 Publishing and creating the installer
 
